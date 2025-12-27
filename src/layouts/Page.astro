@@ -9,14 +9,15 @@ import { footerLists, footerSocials } from '../config/footer';
 
 export interface Props {
 	seo?: BaseHeadProps;
+	theme?: string;
 }
 
 import { nav } from '../config/nav.js';
 
-const { seo } = Astro.props as Props;
+const { seo, theme } = Astro.props as Props;
 ---
 
-<Layout seo={seo}>
+<Layout seo={seo} theme={theme}>
 	<Header rightMenu navData={nav} slot="header">
 		<span slot="logo">
 			<Logo />

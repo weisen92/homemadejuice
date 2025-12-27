@@ -1,0 +1,52 @@
+---
+import { juices } from '../../data/juices.js';
+import FeatureCard from '../cards/FeatureCard.astro';
+import Container from '../core/Container.astro';
+---
+
+<Container>
+  <section class="juice-catalog__section">
+    {
+      juices.map((juice) => (
+        <div class="juice-catalog__item">
+          <FeatureCard
+            title={juice.title}
+            imgSrc={juice.imgSrc}
+            href={juice.href}
+            price={juice.price}
+            themeColor={juice.themeColor}
+          >
+            {juice.description}
+          </FeatureCard>
+        </div>
+      ))
+    }
+  </section>
+</Container>
+
+<style>
+  .juice-catalog__section {
+    --column-count: 3;
+    --column-width: calc(100% / var(--column-count));
+    margin: var(--section-margin) auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .juice-catalog__item {
+    width: var(--column-width);
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 1200px) {
+    .juice-catalog__section {
+      --column-count: 2;
+    }
+  }
+  @media (max-width: 768px) {
+    .juice-catalog__section {
+      --column-count: 1;
+    }
+  }
+</style>

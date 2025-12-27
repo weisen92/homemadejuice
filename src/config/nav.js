@@ -4,6 +4,10 @@ export const nav = [
 		slug: '/',
 	},
 	{
+		title: 'Our Juices',
+		slug: '/juices',
+	},
+	{
 		title: 'Blog',
 		slug: '/blog',
 	},

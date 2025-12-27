@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Page.astro';
+import HeroSection from '../components/sections/heros/HeroSection.astro';
+import JuiceCatalogSection from '../components/sections/JuiceCatalogSection.astro';
+
+const seo = {
+	title: 'Our Juices | Homemade Juice',
+	description: 'A catalog of our delicious homemade juices.',
+};
+---
+
+<Layout {seo}>
+	<HeroSection>
+		<div slot="text-container">
+			<h1>Our Homemade Juices</h1>
+			<p>
+				Discover our range of fresh, healthy, and delicious homemade juices.
+			</p>
+		</div>
+	</HeroSection>
+  <JuiceCatalogSection />
+</Layout>

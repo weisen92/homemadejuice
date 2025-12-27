@@ -2,17 +2,20 @@
 import { SkipLink } from '@components/odyssey-theme';
 import BaseHead from '../components/head/BaseHead.astro';
 import type { Props as BaseHeadProps } from '../components/head/BaseHead.astro';
+import ThemeProvider from '../components/theme-switcher/ThemeProvider.astro';
 
 export interface Props {
 	seo?: BaseHeadProps;
+	theme?: string;
 }
 
-const { seo } = Astro.props;
+const { seo, theme } = Astro.props;
 ---
 
-<html lang="en">
+<html lang="en" data-theme={theme}>
 	<head>
 		<BaseHead {...seo} />
+		<ThemeProvider />
 	</head>
 	<body>
 		<SkipLink />

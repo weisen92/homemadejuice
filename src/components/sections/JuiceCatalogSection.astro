@@ -27,7 +27,6 @@ import Container from '../core/Container.astro';
 <style>
   .juice-catalog__section {
     --column-count: 3;
-    --column-width: calc(100% / var(--column-count));
     margin: var(--section-margin) auto;
     display: flex;
     flex-wrap: wrap;
@@ -35,18 +34,7 @@ import Container from '../core/Container.astro';
     gap: 2rem;
   }
   .juice-catalog__item {
-    width: var(--column-width);
+    width: calc(100% / var(--column-count) - 2rem);
     margin-bottom: 2rem;
-  }
-
-  @media (max-width: 1200px) {
-    .juice-catalog__section {
-      --column-count: 2;
-    }
-  }
-  @media (max-width: 768px) {
-    .juice-catalog__section {
-      --column-count: 1;
-    }
   }
 </style>
